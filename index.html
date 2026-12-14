@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Gastos · Tu mes en claro</title>
+  <title>Control Mensual</title>
   <meta name="description" content="App para llevar tus gastos mensuales: registra gastos e ingresos, define presupuestos, mira en qué se va tu dinero y exporta tus datos. Todo se guarda en tu navegador.">
   <meta name="theme-color" content="#F2F5FB">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%232563EB'/%3E%3Cstop offset='60%25' stop-color='%234F46E5'/%3E%3Cstop offset='100%25' stop-color='%2306B6D4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='url(%23g)'/%3E%3Cpath d='M16 42l10-11 8 7 14-16' fill='none' stroke='%23FFFFFF' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M38 22h10v10' fill='none' stroke='%23FFFFFF' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
@@ -2063,8 +2063,8 @@
       <div class="brand">
         <span class="brand-mark" aria-hidden="true"><svg class="ic"><use href="#i-trend"/></svg></span>
         <div>
-          <p class="brand-name">Gastos</p>
-          <p class="brand-sub">Finanzas personales</p>
+          <p class="brand-name">Control</p>
+          <p class="brand-sub">Mensual</p>
         </div>
       </div>
 
@@ -2088,7 +2088,7 @@
 
       <div class="side-card">
         <div class="side-card-top">
-          <p class="side-label">Gasto · <span data-month-short>este mes</span></p>
+          <p class="side-label">Gastos<span data-month-short>este mes</span></p>
           <span class="side-pct" id="sidePct" hidden>0 %</span>
         </div>
         <p class="side-amount num" id="sideSpent">—</p>
@@ -2109,7 +2109,7 @@
           <span class="brand-mark" aria-hidden="true"><svg class="ic"><use href="#i-trend"/></svg></span>
           <div>
             <p class="brand-name">Gastos</p>
-            <p class="brand-sub">Tu mes en claro</p>
+            
           </div>
         </div>
         <button type="button" class="icon-btn" id="themeToggleMobile" aria-label="Cambiar entre modo claro y oscuro"><svg class="ic"><use href="#i-moon"/></svg></button>
@@ -2341,7 +2341,6 @@
                 <input type="search" id="searchInput" placeholder="Buscar por descripción, categoría o método…" aria-label="Buscar movimientos" autocomplete="off">
               </label>
               <div class="seg" role="group" aria-label="Filtrar por tipo">
-                <button type="button" data-filter-type="all" class="is-active">Todos</button>
                 <button type="button" data-filter-type="expense">Gastos</button>
                 <button type="button" data-filter-type="income">Ingresos</button>
               </div>
@@ -2679,7 +2678,7 @@
         transporte: { name: 'Transporte', color: '#0EA5E9', icon: 'bus', type: 'expense' },
         hogar: { name: 'Arriendo y hogar', color: '#7C3AED', icon: 'house', type: 'expense' },
         servicios: { name: 'Servicios', color: '#0D9488', icon: 'bolt', type: 'expense' },
-        salud: { name: 'Salud', color: '#E11D48', icon: 'heart', type: 'expense' },
+        imprevistos: { name: 'Imprevistos', color: '#E11D48', icon: 'heart', type: 'expense' },
         ocio: { name: 'Ocio', color: '#EC4899', icon: 'ticket', type: 'expense' },
         compras: { name: 'Compras', color: '#F59E0B', icon: 'bag', type: 'expense' },
         otros: { name: 'Otros', color: '#64748B', icon: 'dots', type: 'expense' },
@@ -2687,7 +2686,7 @@
         freelance: { name: 'Trabajos extra', color: '#7C3AED', icon: 'laptop', type: 'income' },
         otros_ingresos: { name: 'Otros ingresos', color: '#F59E0B', icon: 'gift', type: 'income' }
       };
-      const EXPENSE_IDS = ['mercado', 'comida', 'transporte', 'hogar', 'servicios', 'salud', 'ocio', 'compras', 'otros'];
+      const EXPENSE_IDS = ['mercado', 'comida', 'transporte', 'hogar', 'servicios', 'imprevistos', 'ocio', 'compras', 'otros'];
       const INCOME_IDS = ['salario', 'freelance', 'otros_ingresos'];
       const METHODS = ['Efectivo', 'Tarjeta', 'Transferencia', 'Otro'];
       const CURRENCIES = {
@@ -3836,7 +3835,7 @@
           ['mercado', 4, 150000, 260000, ['Mercado semanal', 'Mercado', 'Frutas y verduras', 'Compra del súper']],
           ['comida', 5, 22000, 70000, ['Almuerzo fuera', 'Café y algo dulce', 'Cena con amigos', 'Domicilio de comida', 'Almuerzo en el trabajo']],
           ['transporte', 6, 8000, 24000, ['Bus', 'Taxi al centro', 'Recarga de transporte', 'Viaje en app', 'Gasolina']],
-          ['salud', 2, 35000, 110000, ['Farmacia', 'Cita médica', 'Laboratorio']],
+          ['imprevistos', 2, 35000, 110000, ['Farmacia', 'Cita médica', 'Laboratorio']],
           ['ocio', 2, 30000, 95000, ['Cine', 'Salida a tomar algo', 'Concierto', 'Plan de domingo']],
           ['compras', 2, 45000, 160000, ['Ropa', 'Calzado', 'Algo para la casa']],
           ['otros', 2, 15000, 55000, ['Regalo', 'Imprevisto', 'Aseo del hogar']]
@@ -3866,7 +3865,7 @@
         }
         return {
           transactions: transactions,
-          budgets: { mercado: 700000, comida: 260000, transporte: 130000, hogar: 1150000, servicios: 300000, salud: 150000, ocio: 180000, compras: 160000, otros: 90000 },
+          budgets: { mercado: 700000, comida: 260000, transporte: 130000, hogar: 1150000, servicios: 300000, imprevistos: 150000, ocio: 180000, compras: 160000, otros: 90000 },
           monthlyBudget: 3200000,
           savingsGoal: 350000
         };
