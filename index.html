@@ -3,9 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Gastos · Tu mes en claro</title>
+  <title>Control Mensual</title>
   <meta name="description" content="App para llevar tus gastos mensuales: registra gastos e ingresos, define presupuestos, mira en qué se va tu dinero y exporta tus datos. Todo se guarda en tu navegador.">
   <meta name="theme-color" content="#F2F5FB">
+  <link rel="manifest" href="./manifest.json">
   <link rel="icon" id="favicon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1024 1024'%3E%3Cdefs%3E%3ClinearGradient id='g' gradientUnits='userSpaceOnUse' x1='180' y1='0' x2='850' y2='0'%3E%3Cstop offset='0' stop-color='%2314E4F6'/%3E%3Cstop offset='.5' stop-color='%238FD97A'/%3E%3Cstop offset='.82' stop-color='%23FFC800'/%3E%3Cstop offset='1' stop-color='%23FFA61A'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='1024' height='1024' rx='224' fill='%230B1120'/%3E%3Cg transform='translate(512 512) scale(1.2) translate(-512 -503)' fill='none' stroke='url(%23g)' stroke-width='62' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M300 388H428V615A100 100 0 0 1 228 615V602'/%3E%3Cpath d='M561 372V738M648 592L782 740'/%3E%3Cpath d='M398 632L549 480L584 552L768 336' stroke-width='50'/%3E%3Cpath d='M722 292L836 246L819 370Z' fill='url(%23g)' stroke-width='24'/%3E%3C/g%3E%3C/svg%3E">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1525,7 +1526,7 @@
       outline: none;
       transition: border-color .18s, background .18s, box-shadow .18s;
     }
-    .input:focus { border-color: var(--brand); background: var(--surface); box-shadow: 0 0 0 3px var(--brand-ring); }
+    .input:focus { border-color: var(--brand); background-color: var(--surface); box-shadow: 0 0 0 3px var(--brand-ring); }
     .input::placeholder { color: var(--muted); opacity: .75; }
 
     .input-affix {
@@ -2852,6 +2853,84 @@
     #view-resumen .view-foot { color: #000000; }
 
     /* ============================================================
+       Selector de emojis por grupos
+    ============================================================ */
+    .emoji-tabs {
+      display: flex;
+      gap: .35rem;
+      overflow-x: auto;
+      margin-top: .6rem;
+      padding: .1rem .05rem .4rem;
+      scrollbar-width: thin;
+      -webkit-overflow-scrolling: touch;
+    }
+    .emoji-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: .32rem;
+      flex: none;
+      padding: .38rem .66rem;
+      border-radius: 99px;
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      font-size: .73rem;
+      font-weight: 600;
+      color: var(--ink-2);
+      white-space: nowrap;
+      transition: background .15s, border-color .15s, color .15s;
+    }
+    .emoji-tab .emo { font-size: .92rem; }
+    .emoji-tab:hover { border-color: var(--brand-border); background: var(--brand-soft); color: var(--brand-strong); }
+    .emoji-tab.is-active { background: var(--brand); border-color: var(--brand); color: #FFFFFF; }
+    .emoji-grid { margin-top: .35rem; max-height: 214px; }
+
+    .cat-manage {
+      grid-column: 1 / -1;
+      justify-self: start;
+      display: inline-flex;
+      align-items: center;
+      gap: .38rem;
+      margin-top: .15rem;
+      padding: .3rem .1rem;
+      font-size: .74rem;
+      font-weight: 600;
+      color: var(--brand-strong);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-align: left;
+    }
+    .cat-manage .ic { width: 13px; height: 13px; stroke-width: 2.1; }
+    .cat-manage:hover { opacity: .8; }
+
+    /* ============================================================
+       Diálogo de confirmación propio
+    ============================================================ */
+    #confirmModal { z-index: 92; }
+    .confirm-text { font-size: .88rem; line-height: 1.6; color: var(--ink-2); }
+    .confirm-extra { display: grid; gap: .6rem; margin-top: .95rem; }
+    .confirm-option {
+      padding: .75rem .85rem;
+      border-radius: 13px;
+      border: 1.5px solid var(--line);
+      background: var(--surface-2);
+      transition: border-color .16s, background .16s;
+    }
+    .confirm-option:has(input:checked) { border-color: var(--brand); background: var(--brand-soft); }
+    .confirm-option.is-danger:has(input:checked) { border-color: var(--danger); background: var(--danger-soft); }
+    .confirm-radio { display: flex; align-items: flex-start; gap: .6rem; cursor: pointer; }
+    .confirm-radio input { width: 18px; height: 18px; margin: .1rem 0 0; flex: none; accent-color: var(--brand); }
+    .confirm-option.is-danger .confirm-radio input { accent-color: var(--danger); }
+    .confirm-option-title { display: block; font-size: .85rem; font-weight: 700; color: var(--ink); }
+    .confirm-option-sub { display: block; font-size: .75rem; color: var(--muted); margin-top: .12rem; line-height: 1.45; }
+    .confirm-option .input { margin-top: .6rem; background-color: var(--surface); }
+    .btn-danger {
+      background: linear-gradient(135deg, #F43F5E 0%, #E11D48 100%);
+      color: #FFFFFF;
+      box-shadow: 0 10px 22px -10px rgba(225, 29, 72, .55);
+    }
+    .btn-danger:hover { background: linear-gradient(135deg, #E11D48 0%, #BE123C 100%); }
+
+    /* ============================================================
        Animaciones
     ============================================================ */
     @keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
@@ -2973,7 +3052,7 @@
         <span class="side-avatar" id="sideAvatar" aria-hidden="true">G</span>
         <div class="side-profile-text">
           <p class="side-greet" id="sideGreeting">Hola</p>
-          <p class="side-role">Tu mes en claro</p>
+          <p class="side-role">Bienvenido</p>
         </div>
       </div>
 
@@ -2990,7 +3069,7 @@
 
       <div class="side-card">
         <div class="side-card-top">
-          <p class="side-label">Gasto · <span data-month-short>este mes</span></p>
+          <p class="side-label">Gasto De <span data-month-short>este mes</span></p>
           <span class="side-pct" id="sidePct" hidden>0 %</span>
         </div>
         <p class="side-amount num" id="sideSpent">—</p>
@@ -3010,8 +3089,8 @@
         <div class="brand">
           <span class="brand-mark" data-logo aria-hidden="true"><svg viewBox="0 0 1024 1024" focusable="false"><use href="#i-logo"/></svg></span>
           <div>
-            <p class="brand-name">Gastos</p>
-            <p class="brand-sub">Tu mes en claro</p>
+            <p class="brand-name">Control</p>
+            <p class="brand-sub">Mensual</p>
           </div>
         </div>
         <button type="button" class="icon-btn" id="themeToggleMobile" aria-label="Cambiar entre modo claro y oscuro"><svg class="ic"><use href="#i-moon"/></svg></button>
@@ -3025,7 +3104,7 @@
             <div>
               <p class="eyebrow">Panel mensual</p>
               <h1 class="page-title" id="titleResumen">Resumen</h1>
-              <p class="page-sub" id="resumenSub">Control claro de tus ingresos, gastos y presupuesto.</p>
+              <p class="page-sub" id="resumenSub">Control de tus ingresos, gastos y presupuesto.</p>
             </div>
             <div class="head-tools">
               <div class="monthbar" role="group" aria-label="Cambiar de mes">
@@ -3055,7 +3134,7 @@
                   <span style="width:8%;background:#EC4899"></span>
                 </div>
                 <div>
-                  <div class="receipt-line"><span><i class="receipt-dot" style="background:#7C3AED"></i>Arriendo</span><b>$ 1.100.000</b></div>
+                  <div class="receipt-line"><span><i class="receipt-dot" style="background:#7C3AED"></i>Arriendo y hogar</span><b>$ 1.100.000</b></div>
                   <div class="receipt-line"><span><i class="receipt-dot" style="background:#2563EB"></i>Mercado</span><b>$ 860.000</b></div>
                   <div class="receipt-line"><span><i class="receipt-dot" style="background:#F97316"></i>Comida fuera</span><b>$ 310.000</b></div>
                   <div class="receipt-line"><span><i class="receipt-dot" style="background:#EC4899"></i>Ocio</span><b>$ 210.000</b></div>
@@ -3577,7 +3656,7 @@
               <button type="button" class="btn btn-primary btn-sm" data-new-cat="expense"><svg class="ic"><use href="#i-plus"/></svg>Nueva categoría</button>
             </div>
             <div class="catm-grid" id="catManager"></div>
-            <p class="field-hint" style="margin-top:.85rem">Al eliminar una categoría, sus movimientos pasan a la categoría base («Otros» u «Otros ingresos»), que puedes renombrar y cambiar de emoji, pero no eliminar.</p>
+            <p class="field-hint" style="margin-top:.85rem">Puedes eliminar cualquier categoría de gastos o ingresos. Si tiene movimientos, eliges si pasan a otra categoría o si se eliminan con ella. Solo debe quedar al menos una categoría de cada tipo.</p>
           </article>
 
           <footer class="view-foot">© JandK</footer>
@@ -3672,7 +3751,7 @@
 
             <div class="field">
               <label class="field-label" for="noteInput">Descripción <span style="text-transform:none;letter-spacing:0;font-weight:500;color:var(--muted)">(opcional)</span></label>
-              <input id="noteInput" class="input" type="text" maxlength="80" placeholder="Ej. Mercado semanal" autocomplete="off">
+              <input id="noteInput" class="input" type="text" maxlength="80" placeholder="Ej. Compras semanales" autocomplete="off">
             </div>
 
             <label class="switch-row" id="txRepeatWrap" for="txRepeatInput">
@@ -3838,9 +3917,10 @@
               <label class="field-label" for="catEmojiInput">Emoji</label>
               <div class="emoji-field">
                 <input id="catEmojiInput" class="input emoji-input" type="text" maxlength="16" autocomplete="off" aria-describedby="catEmojiHint">
-                <p class="field-hint" id="catEmojiHint">Toca uno de la lista o escribe y pega tu emoji favorito desde el teclado.</p>
+                <p class="field-hint" id="catEmojiHint">Elige entre cientos de emojis por grupo, o escribe y pega el tuyo desde el teclado.</p>
               </div>
-              <div class="emoji-grid" id="catEmojiGrid" role="group" aria-label="Emojis sugeridos"></div>
+              <div class="emoji-tabs" id="catEmojiTabs" role="group" aria-label="Grupos de emojis"></div>
+              <div class="emoji-grid" id="catEmojiGrid" role="group" aria-label="Emojis para elegir"></div>
             </div>
 
             <div class="field">
@@ -3893,6 +3973,28 @@
     </div>
   </div>
 
+  <!-- CONFIRMACIÓN -->
+  <div class="modal" id="confirmModal" hidden>
+    <div class="modal-backdrop" data-close-confirm></div>
+    <div class="modal-card modal-card-sm" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle" aria-describedby="confirmText">
+      <div class="modal-head">
+        <div class="card-head-left">
+          <span class="card-ico ico-rose" id="confirmIcon" aria-hidden="true"><svg class="ic"><use id="confirmIconUse" href="#i-trash"/></svg></span>
+          <h2 class="modal-title" id="confirmTitle">Confirmar</h2>
+        </div>
+        <button type="button" class="icon-btn" data-close-confirm aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button>
+      </div>
+      <div class="modal-body">
+        <p class="confirm-text" id="confirmText"></p>
+        <div class="confirm-extra" id="confirmExtra" hidden></div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost btn-sm" id="confirmCancel" data-close-confirm>Cancelar</button>
+          <button type="button" class="btn btn-danger btn-sm" id="confirmOk">Confirmar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- TOAST -->
   <div class="toast" id="toast" role="status" aria-live="polite">
     <span id="toastMsg"></span>
@@ -3922,7 +4024,7 @@
         { id: 'mercado', name: 'Mercado', emoji: '🛒', color: '#2563EB', type: 'expense' },
         { id: 'comida', name: 'Comida fuera', emoji: '🍽️', color: '#F97316', type: 'expense' },
         { id: 'transporte', name: 'Transporte', emoji: '🚌', color: '#0EA5E9', type: 'expense' },
-        { id: 'Arriendo', name: 'Arriendo', emoji: '🏠', color: '#7C3AED', type: 'expense' },
+        { id: 'hogar', name: 'Arriendo', emoji: '🏠', color: '#7C3AED', type: 'expense' },
         { id: 'servicios', name: 'Servicios', emoji: '💡', color: '#0D9488', type: 'expense' },
         { id: 'salud', name: 'Salud', emoji: '💊', color: '#E11D48', type: 'expense' },
         { id: 'ocio', name: 'Ocio', emoji: '🎬', color: '#EC4899', type: 'expense' },
@@ -3932,8 +4034,23 @@
         { id: 'freelance', name: 'Trabajos extra', emoji: '💻', color: '#7C3AED', type: 'income' },
         { id: 'otros_ingresos', name: 'Otros ingresos', emoji: '🎁', color: '#F59E0B', type: 'income' }
       ];
-      /* Categorías base: reciben los movimientos de las categorías eliminadas */
-      const FALLBACK_CAT = { expense: 'otros', income: 'otros_ingresos' };
+      /* Categoría de reserva: solo se usa si un dato llega sin categoría válida o un tipo se queda sin categorías */
+      const RESERVE_CAT_ID = { expense: 'otros', income: 'otros_ingresos' };
+      const UNKNOWN_CAT = { id: '', name: 'Sin categoría', emoji: '🏷️', color: '#64748B', type: 'expense' };
+      /* Catálogo de emojis por grupos para personalizar las categorías */
+      const EMOJI_GROUPS = [
+        { id: 'comida', label: 'Comida', icon: '🍽️', emojis: '🍽️ 🛒 🍔 🍕 🌭 🌮 🌯 🥪 🍟 🍗 🍖 🥩 🥓 🍳 🥚 🧀 🥗 🍝 🍜 🍲 🍛 🍣 🍱 🍤 🍚 🥘 🍞 🥐 🥖 🥞 🍎 🍌 🍇 🍓 🍉 🍊 🍍 🥭 🥑 🥦 🥕 🌽 🍅 🥔 🍰 🎂 🧁 🍩 🍪 🍫 🍬 🍦 🍿 ☕ 🍵 🥤 🥛 🍺 🍻 🍷 🥂 🍹 🍾 🧊'.split(' ') },
+        { id: 'transporte', label: 'Transporte', icon: '🚌', emojis: '🚌 🚗 🚕 🚙 🚐 🚎 🚚 🚛 🏍️ 🛵 🚲 🛴 🚇 🚆 🚄 🚊 🚉 ✈️ 🛫 🚁 🚢 ⛴️ 🚤 ⛽ 🅿️ 🚦 🚧 🛣️ 🗺️ 🧭 🚏 🚘 🚖 🔧 🛠️ 🚨 🎫'.split(' ') },
+        { id: 'hogar', label: 'Hogar', icon: '🏠', emojis: '🏠 🏡 🏢 🏘️ 🔑 🛋️ 🛏️ 🚪 🚿 🛁 🚽 🧹 🧺 🧼 🧽 🧴 🧻 💡 🔌 🔋 🔥 💧 🚰 📶 📡 🌐 📺 📻 ☎️ 📞 📱 🖥️ 💻 🖨️ 🔨 🧰 🧯 🌱 🌳 🪑 🗑️ ❄️ 🌡️ 🕯️ 🖼️ 🧱'.split(' ') },
+        { id: 'salud', label: 'Salud', icon: '💊', emojis: '💊 💉 🩺 🩹 🏥 🚑 🦷 👓 🕶️ 🧠 ❤️ 🧘 🏋️ 🤸 🏃 🚴 🏊 🧖 💆 💇 💅 💄 🧴 😷 🤒 🌿 🍏 💪 🛌 🧪 ⚕️ 🦴 👁️ 🧬 🥗 ⚖️'.split(' ') },
+        { id: 'ocio', label: 'Ocio', icon: '🎬', emojis: '🎬 🎥 🍿 🎮 🕹️ 🎲 🧩 ♟️ 🎯 🎳 🎵 🎶 🎧 🎤 🎸 🎹 🥁 🎷 🎺 🎻 🎟️ 🎭 🎨 📷 📸 🎉 🎊 🎈 🎰 🎡 🎢 🎪 📚 📖 ⚽ 🏀 🏈 ⚾ 🎾 🏐 🏓 🏸 🥊 ⛳ 🎣 🏕️ 🏖️ 🪁 🛹 🎿 🏆'.split(' ') },
+        { id: 'compras', label: 'Compras', icon: '🛍️', emojis: '🛍️ 🛒 👕 👖 👗 👚 🧥 👔 👙 🧦 🧢 👒 🎩 👟 👞 👠 👡 👢 🥾 👜 👛 🎒 💼 🧳 ⌚ 💍 💎 👑 🕶️ 💄 🧴 🎁 📦 🏬 🏪 🧾 🏷️ 💳 🧵 🪒'.split(' ') },
+        { id: 'dinero', label: 'Dinero y trabajo', icon: '💰', emojis: '💰 💵 💴 💶 💷 💸 💳 🏦 🏧 💹 📈 📉 📊 🧾 💼 👔 🏢 🏭 🏗️ 👨‍💻 👩‍💻 💻 🖥️ ⌨️ 🖱️ 📱 📧 ✉️ 🗂️ 📁 📋 📝 🖊️ 📌 📎 🗓️ 📅 ⏰ 🤝 🏆 🥇 🎖️ 🌟 🚀 🧮 ⚖️ 🔒 🛡️ 👨‍🌾 🔁 ➕ 💎'.split(' ') },
+        { id: 'educacion', label: 'Educación', icon: '🎓', emojis: '🎓 📚 📖 📝 ✏️ 🖍️ 🖌️ 🎒 🏫 👩‍🏫 👨‍🏫 👩‍🎓 👨‍🎓 🧮 🔬 🔭 🧪 🌍 🗣️ 💬 🧠 🎼 🎨 💻 📐 📏 🔤 🔢 👶 🍼 🧸 🧒 👧 👦 🎠 🚸 🧷 👪'.split(' ') },
+        { id: 'familia', label: 'Familia y mascotas', icon: '👪', emojis: '👪 👨‍👩‍👧 👫 💑 👶 🧓 👵 👴 🐶 🐱 🐹 🐰 🐦 🐠 🐢 🐴 🐾 🦴 🐕 🐈 💐 🌹 🌷 🎁 🎀 🎂 🎄 🎃 🎆 💍 💌 💝 ❤️ 🙏 ⛪ 🕌 🕍 🤲 🤗'.split(' ') },
+        { id: 'viajes', label: 'Viajes', icon: '✈️', emojis: '✈️ 🛫 🛬 🧳 🗺️ 🧭 🏨 🏖️ 🏝️ ⛱️ 🏔️ ⛰️ 🏕️ ⛺ 🗽 🗼 🏰 🎡 🚢 🛳️ 🚆 🚌 🚗 ⛽ 📷 🌍 🌎 🌏 🛂 🎫 🌴 🌅 🏞️ 🌋 🏜️ 🚠'.split(' ') },
+        { id: 'simbolos', label: 'Símbolos', icon: '⭐', emojis: '🏷️ 📦 ⭐ 🌟 ✨ 🔥 ❤️ 💙 💚 💛 🧡 💜 🖤 🤍 ✅ ❌ ❗ ❓ ➕ ➖ 🔁 🔄 ♻️ 🔒 🔓 🔔 📌 📍 🎯 💬 🚫 ⚠️ 🆘 🆓 🆕 🔝 💯 🙌 👍 👏 🤷 🙏 🌈 ☀️ 🌙 ⚡ ☔ ❄️ 🍀 💡 🎵 🕒'.split(' ') }
+      ];
       const CAT_COLORS = ['#2563EB', '#0EA5E9', '#06B6D4', '#0D9488', '#059669', '#F59E0B', '#F97316', '#E11D48', '#EC4899', '#A855F7', '#7C3AED', '#4F46E5', '#64748B'];
       const CAT_EMOJIS = {
         expense: ['🏷️', '🛒', '🍽️', '🍔', '🍕', '☕', '🥦', '🍻', '🚌', '🚗', '⛽', '🚕', '🚲', '✈️', '🏠', '🛋️', '🔧', '💡', '💧', '🔥', '📱', '🌐', '📺', '💊', '🏥', '🦷', '🏋️', '🎬', '🎮', '🎵', '🎟️', '🎉', '🛍️', '👕', '👟', '💄', '💇', '🎁', '📚', '🎓', '✏️', '🐶', '🐱', '👶', '🧸', '💳', '🏦', '🧾', '📦', '🧹', '🌱', '⚽', '🏖️', '❤️', '🔒', '🙏'],
@@ -4003,9 +4120,9 @@
       function isValidMonthKey(value) {
         return /^\d{4}-(0[1-9]|1[0-2])$/.test(String(value || ''));
       }
-      function normalizeTx(t, catTypes) {
+      function normalizeTx(t, catTypes, fallbackIds) {
         const type = t.type === 'income' ? 'income' : 'expense';
-        const fallbackCat = type === 'income' ? 'otros_ingresos' : 'otros';
+        const fallbackCat = fallbackIds && fallbackIds[type] ? fallbackIds[type] : RESERVE_CAT_ID[type];
         const date = /^\d{4}-\d{2}-\d{2}$/.test(String(t.date)) ? String(t.date) : todayIso();
         const item = {
           id: String(t.id || newId()),
@@ -4027,7 +4144,7 @@
         }
         return item;
       }
-      function normalizeFixed(f, catTypes) {
+      function normalizeFixed(f, catTypes, fallbackIds) {
         const cur = currentMonthKey();
         const day = Math.max(1, Math.min(31, Math.round(Number(f.day) || 1)));
         const startMonth = isValidMonthKey(f.startMonth) ? String(f.startMonth) : cur;
@@ -4038,7 +4155,7 @@
           id: String(f.id || 'fx_' + newId()),
           name: String(f.name || '').trim().slice(0, 60) || 'Gasto fijo',
           amount: Math.abs(Number(f.amount)) || 0,
-          category: catTypes && catTypes[f.category] === 'expense' ? f.category : FALLBACK_CAT.expense,
+          category: catTypes && catTypes[f.category] === 'expense' ? f.category : (fallbackIds && fallbackIds.expense ? fallbackIds.expense : RESERVE_CAT_ID.expense),
           day: day,
           method: METHODS.includes(f.method) ? f.method : 'Transferencia',
           mode: FIXED_MODES[f.mode] ? f.mode : 'auto_day',
@@ -4057,12 +4174,19 @@
         const result = Object.assign(base, raw);
         result.categories = normalizeCategories(raw.categories);
         const catTypes = {};
-        result.categories.forEach(c => { catTypes[c.id] = c.type; });
+        const fallbackIds = {};
+        result.categories.forEach(c => {
+          catTypes[c.id] = c.type;
+          if (!fallbackIds[c.type]) fallbackIds[c.type] = c.id;
+        });
+        ['expense', 'income'].forEach(type => {
+          if (catTypes[RESERVE_CAT_ID[type]] === type) fallbackIds[type] = RESERVE_CAT_ID[type];
+        });
         result.transactions = Array.isArray(raw.transactions)
-          ? raw.transactions.filter(t => t && typeof t === 'object' && t.date && isFinite(Number(t.amount))).map(t => normalizeTx(t, catTypes))
+          ? raw.transactions.filter(t => t && typeof t === 'object' && t.date && isFinite(Number(t.amount))).map(t => normalizeTx(t, catTypes, fallbackIds))
           : [];
         result.fixedExpenses = Array.isArray(raw.fixedExpenses)
-          ? raw.fixedExpenses.filter(f => f && typeof f === 'object' && isFinite(Number(f.amount)) && Number(f.amount) > 0).map(f => normalizeFixed(f, catTypes))
+          ? raw.fixedExpenses.filter(f => f && typeof f === 'object' && isFinite(Number(f.amount)) && Number(f.amount) > 0).map(f => normalizeFixed(f, catTypes, fallbackIds))
           : [];
         result.budgets = raw.budgets && typeof raw.budgets === 'object' ? raw.budgets : {};
         result.settings = Object.assign(defaultSettings, raw.settings && typeof raw.settings === 'object' ? raw.settings : {});
@@ -4090,6 +4214,12 @@
             if (!first.done && first.value && first.value.segment) return first.value.segment.slice(0, 24);
           }
         } catch (error) { /* se usa el respaldo de abajo */ }
+        try {
+          /* Respaldo: primera secuencia de emoji completa (con variantes, tonos de piel y uniones) */
+          const pattern = new RegExp('^(?:\\p{Regional_Indicator}{2}|[#*0-9]\\uFE0F?\\u20E3|\\p{Extended_Pictographic}(?:\\uFE0F|[\\u{1F3FB}-\\u{1F3FF}])*(?:\\u200D\\p{Extended_Pictographic}(?:\\uFE0F|[\\u{1F3FB}-\\u{1F3FF}])*)*)', 'u');
+          const match = value.match(pattern);
+          if (match && match[0]) return match[0];
+        } catch (error) { /* navegadores sin soporte: respaldo simple */ }
         return Array.from(value).slice(0, 2).join('');
       }
       function cloneDefaultCategories() {
@@ -4114,11 +4244,13 @@
             type: c.type === 'income' ? 'income' : 'expense'
           });
         });
+        /* Debe existir al menos una categoría de cada tipo para poder registrar movimientos */
         ['expense', 'income'].forEach(type => {
-          const fallbackId = FALLBACK_CAT[type];
-          const existing = list.find(c => c.id === fallbackId);
-          if (existing) { existing.type = type; return; }
-          list.push(Object.assign({}, DEFAULT_CATEGORIES.find(c => c.id === fallbackId)));
+          if (list.some(c => c.type === type)) return;
+          const copy = Object.assign({}, DEFAULT_CATEGORIES.find(c => c.id === RESERVE_CAT_ID[type]));
+          if (seen[copy.id]) copy.id = copy.id + '_' + type;
+          seen[copy.id] = true;
+          list.push(copy);
         });
         return list;
       }
@@ -4138,7 +4270,7 @@
         let changed = false;
         DEFAULT_CATEGORIES.forEach(def => {
           if (state.categories.some(c => c.id === def.id)) return;
-          const fallbackIndex = state.categories.findIndex(c => c.id === FALLBACK_CAT[def.type]);
+          const fallbackIndex = state.categories.findIndex(c => c.id === RESERVE_CAT_ID[def.type]);
           const copy = Object.assign({}, def);
           if (fallbackIndex >= 0) state.categories.splice(fallbackIndex, 0, copy);
           else state.categories.push(copy);
@@ -4358,7 +4490,7 @@
           id: newId() + 'f',
           type: 'expense',
           amount: roundMoney(fx.amount),
-          category: EXPENSE_IDS.includes(fx.category) ? fx.category : 'otros',
+          category: EXPENSE_IDS.includes(fx.category) ? fx.category : (EXPENSE_IDS[0] || RESERVE_CAT_ID.expense),
           date: fixedDateForMonth(fx, monthKey),
           note: fx.name,
           method: METHODS.includes(fx.method) ? fx.method : 'Transferencia',
@@ -4833,7 +4965,7 @@
         const tilesHtml = '<div class="res-fx-grid">' + shown.map(entry => {
           const fx = entry.fx;
           const st = entry.status;
-          const cat = CATS[fx.category] || CATS.otros;
+          const cat = CATS[fx.category] || UNKNOWN_CAT;
           const isPaid = st.code === 'paid';
           const amt = isPaid && st.tx ? st.tx.amount : fx.amount;
           const itemCls = 'res-fx-item' + (isPaid ? ' is-paid' : (st.code === 'overdue' ? ' is-overdue' : ''));
@@ -4897,7 +5029,7 @@
           const id = entry[0], value = entry[1];
           const fraction = value / total;
           const length = Math.max(fraction * circumference - gap, 1.5);
-          const cat = CATS[id] || CATS.otros;
+          const cat = CATS[id] || UNKNOWN_CAT;
           parts.push(
             '<circle class="donut-slice" data-donut-cat="' + escapeHTML(id) + '" cx="70" cy="70" r="54" fill="none" stroke="' + cat.color + '" stroke-width="18" stroke-dasharray="' + length.toFixed(2) + ' ' + Math.max(0, circumference - length).toFixed(2) + '" stroke-dashoffset="' + (-offset).toFixed(2) + '" transform="rotate(-90 70 70)"></circle>'
           );
@@ -4912,7 +5044,7 @@
 
         legend.innerHTML = entries.map(entry => {
           const id = entry[0], value = entry[1];
-          const cat = CATS[id] || CATS.otros;
+          const cat = CATS[id] || UNKNOWN_CAT;
           const pct = Math.round((value / total) * 100);
           const barPct = Math.max(2, (value / total) * 100);
           return '<button type="button" class="legend-row" data-donut-cat="' + escapeHTML(id) + '" title="' + escapeHTML('Ver movimientos de ' + cat.name) + '">' +
@@ -4939,7 +5071,7 @@
             if (centerLabel) centerLabel.textContent = 'Total gastos';
             return;
           }
-          const cat = CATS[id] || CATS.otros;
+          const cat = CATS[id] || UNKNOWN_CAT;
           box.classList.add('has-hover');
           slices.forEach(s => s.classList.toggle('is-hot', s.dataset.donutCat === id));
           rows.forEach(r => r.classList.toggle('is-hot', r.dataset.donutCat === id));
@@ -5027,7 +5159,7 @@
         const activeDays = perDay.filter(v => v > 0).length;
         const mName = monthName(selectedMonth);
         const topCatEntry = Object.entries(byCat).sort((a, b) => b[1] - a[1])[0];
-        const topCat = topCatEntry ? (CATS[topCatEntry[0]] || CATS.otros) : null;
+        const topCat = topCatEntry ? (CATS[topCatEntry[0]] || UNKNOWN_CAT) : null;
         const topCatPct = topCatEntry && totalExp > 0 ? Math.round((topCatEntry[1] / totalExp) * 100) : 0;
 
         let bars = '';
@@ -5091,7 +5223,7 @@
          Filas de movimiento
       ============================================================ */
       function txRow(t, compact) {
-        const cat = CATS[t.category] || CATS.otros;
+        const cat = CATS[t.category] || UNKNOWN_CAT;
         const isIncome = t.type === 'income';
         const title = t.note ? t.note : cat.name;
         const fixedBadge = t.fixedId ? '<span class="tx-fixed">' + icon('repeat') + 'Fijo</span>' : '';
@@ -5233,7 +5365,7 @@
           if (filterBar) filterBar.hidden = true;
           if (tableHead) tableHead.hidden = true;
           const presetsHtml = FIXED_PRESETS.map((preset, idx) => {
-            const cat = CATS[preset.category] || CATS.otros;
+            const cat = CATS[preset.category] || UNKNOWN_CAT;
             return '<button type="button" class="fx-preset" data-fx-preset="' + idx + '">' +
               catGlyph(cat) +
               escapeHTML(preset.name) + '</button>';
@@ -5348,7 +5480,7 @@
         listEl.innerHTML = filtered.map(entry => {
           const fx = entry.fx;
           const st = entry.status;
-          const cat = CATS[fx.category] || CATS.otros;
+          const cat = CATS[fx.category] || UNKNOWN_CAT;
           const modeInfo = FIXED_MODES[fx.mode] || FIXED_MODES.auto_day;
           const isPaid = st.code === 'paid';
           const isPending = isFixedPendingCode(st.code);
@@ -5819,7 +5951,7 @@
             }
           }
         } else if (txType === 'expense' && txRepeatInput && txRepeatInput.checked) {
-          const cat = CATS[pickedCategory] || CATS.otros;
+          const cat = CATS[pickedCategory] || UNKNOWN_CAT;
           const fx = {
             id: 'fx_' + newId(),
             name: (note || cat.name).slice(0, 60),
@@ -6072,7 +6204,8 @@
 
       document.addEventListener('keydown', event => {
         if (event.key !== 'Escape') return;
-        if (!cameraModal.hidden) closeCamera();
+        if (!confirmModal.hidden) closeConfirm();
+        else if (!cameraModal.hidden) closeCamera();
         else if (!photoViewer.hidden) closePhotoViewer();
         else if (!catModal.hidden) closeCatModal();
         else if (!fxModal.hidden) closeFixedModal();
@@ -6494,7 +6627,7 @@
       function openPhotoForTx(txId) {
         const tx = state.transactions.find(t => t.id === txId);
         if (!tx || !tx.photoId) return;
-        const cat = CATS[tx.category] || CATS.otros;
+        const cat = CATS[tx.category] || UNKNOWN_CAT;
         openPhotoViewer({
           title: tx.note || cat.name,
           sub: dateLabel(tx.date) + ' · ' + (tx.type === 'income' ? '+ ' : '− ') + fmt(tx.amount),
@@ -6530,6 +6663,9 @@
         filterOptionsForType(ui.type);
         saveState();
         renderAll();
+        /* Si hay un formulario abierto, actualiza también su selector de categorías */
+        if (!modal.hidden) renderCatPicker(pickedCategory);
+        if (!fxModal.hidden) renderFxCatPicker(fxPickedCategory);
       }
       function catPickerHTML(ids, picked, inputName, origin, type) {
         return ids.map(id => {
@@ -6542,7 +6678,8 @@
         }).join('') +
           '<button type="button" class="cat-pick cat-pick-new" data-new-cat="' + type + '" data-cat-origin="' + origin + '" title="Crear una categoría nueva">' +
           '<span class="cat-ico cat-ico-new" aria-hidden="true">' + icon('plus') + '</span>' +
-          '<span>Nueva</span></button>';
+          '<span>Nueva</span></button>' +
+          '<button type="button" class="cat-manage" data-edit-picked-cat="' + origin + '">'
       }
       function renderCategories() {
         const box = $('#catManager');
@@ -6555,7 +6692,7 @@
         const column = (type, title, sub, ids) => {
           const rows = ids.map(id => {
             const cat = CATS[id];
-            const isBase = id === FALLBACK_CAT[type];
+            const isOnly = ids.length <= 1;
             const nTx = txUsage[id] || 0;
             const nFx = fxUsage[id] || 0;
             const details = [nTx + (nTx === 1 ? ' movimiento' : ' movimientos')];
@@ -6564,13 +6701,12 @@
             return '<div class="catm-row">' +
               '<span class="cat-ico" style="' + catBadgeStyle(cat.color) + '" aria-hidden="true">' + catGlyph(cat) + '</span>' +
               '<div class="catm-info">' +
-              '<p class="catm-name"><span>' + escapeHTML(cat.name) + '</span>' +
-              (isBase ? '<span class="catm-base" title="Categoría base: recibe los movimientos de las categorías eliminadas">Base</span>' : '') + '</p>' +
+              '<p class="catm-name"><span>' + escapeHTML(cat.name) + '</span></p>' +
               '<p class="catm-sub">' + escapeHTML(details.join(' · ')) + '</p>' +
               '</div>' +
               '<div class="catm-actions">' +
               '<button type="button" class="icon-btn" data-cat-edit="' + escapeHTML(id) + '" aria-label="' + escapeHTML('Editar categoría ' + cat.name) + '" title="Editar">' + icon('pencil') + '</button>' +
-              (isBase ? '' : '<button type="button" class="icon-btn catm-del" data-cat-del="' + escapeHTML(id) + '" aria-label="' + escapeHTML('Eliminar categoría ' + cat.name) + '" title="Eliminar">' + icon('trash') + '</button>') +
+              '<button type="button" class="icon-btn catm-del" data-cat-del="' + escapeHTML(id) + '" aria-label="' + escapeHTML('Eliminar categoría ' + cat.name) + '" title="' + (isOnly ? 'Debe quedar al menos una categoría de este tipo' : 'Eliminar') + '">' + icon('trash') + '</button>' +
               '</div></div>';
           }).join('');
           return '<div class="catm-col">' +
@@ -6609,7 +6745,9 @@
         $$('.emoji-opt', catEmojiGrid).forEach(button => button.classList.toggle('is-picked', button.dataset.emoji === emoji));
       }
       function renderCatEmojiGrid() {
-        const list = CAT_EMOJIS[catDraftType] || CAT_EMOJIS.expense;
+        renderCatEmojiTabs();
+        const list = emojiListFor(catEmojiGroup);
+        catEmojiGrid.scrollTop = 0;
         catEmojiGrid.innerHTML = list.map(emoji =>
           '<button type="button" class="emoji-opt" data-emoji="' + escapeHTML(emoji) + '" aria-label="' + escapeHTML('Usar el emoji ' + emoji) + '">' + escapeHTML(emoji) + '</button>'
         ).join('');
@@ -6640,15 +6778,17 @@
         catEmojiInput.value = cat ? cat.emoji : (catDraftType === 'income' ? '💰' : '🏷️');
         setCatTypeState(Boolean(cat) || catOrigin === 'tx' || catOrigin === 'fx');
         catTypeHint.hidden = !cat;
+        catEmojiGroup = emojiGroupFor(catEmojiInput.value);
         renderCatEmojiGrid();
         renderCatColorGrid();
         refreshCatPreview();
         catError.hidden = true;
         $('#catModalTitle').textContent = cat ? 'Editar categoría' : 'Nueva categoría';
         catSaveBtn.textContent = cat ? 'Guardar cambios' : 'Crear categoría';
-        catDeleteBtn.hidden = !cat || cat.id === FALLBACK_CAT[cat.type];
+        catDeleteBtn.hidden = !cat;
         catModal.hidden = false;
         syncBodyLock();
+        revealActiveEmojiTab();
         setTimeout(() => {
           catNameInput.focus();
           if (cat) catNameInput.select();
@@ -6661,40 +6801,98 @@
         syncBodyLock();
         if (lastCatFocus && typeof lastCatFocus.focus === 'function') lastCatFocus.focus();
       }
+      /* Cualquier categoría se puede eliminar; solo debe quedar al menos una por tipo */
       function deleteCategory(id) {
         const cat = CATS[id];
         if (!cat) return;
-        const fallbackId = FALLBACK_CAT[cat.type];
-        const fallback = CATS[fallbackId];
-        if (id === fallbackId || !fallback) {
-          showToast('«' + cat.name + '» es la categoría base y no se puede eliminar');
+        const typeLabel = cat.type === 'income' ? 'ingresos' : 'gastos';
+        const siblings = (cat.type === 'income' ? INCOME_IDS : EXPENSE_IDS).filter(other => other !== id);
+        if (!siblings.length) {
+          showToast('Debe quedar al menos una categoría de ' + typeLabel + '. Crea otra antes de eliminar «' + cat.name + '».');
           return;
         }
-        const txIds = state.transactions.filter(t => t.category === id).map(t => t.id);
-        const fxIds = state.fixedExpenses.filter(f => f.category === id).map(f => f.id);
-        if (txIds.length || fxIds.length) {
-          const parts = [];
-          if (txIds.length) parts.push(txIds.length + (txIds.length === 1 ? ' movimiento' : ' movimientos'));
-          if (fxIds.length) parts.push(fxIds.length + (fxIds.length === 1 ? ' gasto fijo' : ' gastos fijos'));
-          if (!window.confirm('«' + cat.name + '» tiene ' + parts.join(' y ') + '. Pasarán a «' + fallback.name + '». ¿Eliminar la categoría?')) return;
+        const txCount = state.transactions.filter(t => t.category === id).length;
+        const fxCount = state.fixedExpenses.filter(f => f.category === id).length;
+        if (!txCount && !fxCount) {
+          removeCategory(id, 'move', siblings[0]);
+          return;
         }
+        const parts = [];
+        if (txCount) parts.push(txCount + (txCount === 1 ? ' movimiento' : ' movimientos'));
+        if (fxCount) parts.push(fxCount + (fxCount === 1 ? ' gasto fijo' : ' gastos fijos'));
+        const usageText = parts.join(' y ');
+        const preferred = siblings.indexOf(RESERVE_CAT_ID[cat.type]) >= 0 ? RESERVE_CAT_ID[cat.type] : siblings[0];
+        const targetOptions = siblings.map(other =>
+          '<option value="' + escapeHTML(other) + '"' + (other === preferred ? ' selected' : '') + '>' + escapeHTML(CATS[other].emoji + ' ' + CATS[other].name) + '</option>'
+        ).join('');
+        askConfirm({
+          title: 'Eliminar «' + cat.name + '»',
+          message: 'Esta categoría de ' + typeLabel + ' tiene ' + usageText + '. Elige qué hacer con ellos antes de eliminarla:',
+          okLabel: 'Eliminar categoría',
+          extraHTML:
+            '<div class="confirm-option">' +
+            '<label class="confirm-radio"><input type="radio" name="catDeleteMode" value="move" checked>' +
+            '<span><span class="confirm-option-title">Moverlos a otra categoría</span>' +
+            '<span class="confirm-option-sub">Conservas tu historial; solo cambia la categoría.</span></span></label>' +
+            '<select class="input select" id="catDeleteTarget" aria-label="Categoría de destino">' + targetOptions + '</select>' +
+            '</div>' +
+            '<div class="confirm-option is-danger">' +
+            '<label class="confirm-radio"><input type="radio" name="catDeleteMode" value="purge">' +
+            '<span><span class="confirm-option-title">Eliminarlos también</span>' +
+            '<span class="confirm-option-sub">Se borrarán ' + escapeHTML(usageText) + ' de esta categoría.</span></span></label>' +
+            '</div>',
+          onChange: (extra, event) => {
+            if (event && event.target && event.target.id === 'catDeleteTarget') {
+              const moveRadio = extra.querySelector('input[name="catDeleteMode"][value="move"]');
+              if (moveRadio) moveRadio.checked = true;
+            }
+          },
+          onConfirm: extra => {
+            const picked = extra.querySelector('input[name="catDeleteMode"]:checked');
+            const target = extra.querySelector('#catDeleteTarget');
+            removeCategory(id, picked && picked.value === 'purge' ? 'purge' : 'move', target ? target.value : preferred);
+          }
+        });
+      }
+      /* mode 'move': sus movimientos pasan a targetId · mode 'purge': se eliminan con la categoría */
+      function removeCategory(id, mode, targetId) {
+        const cat = CATS[id];
+        if (!cat) return;
+        const sameType = cat.type === 'income' ? INCOME_IDS : EXPENSE_IDS;
+        const target = targetId && targetId !== id && sameType.indexOf(targetId) >= 0
+          ? targetId
+          : sameType.filter(other => other !== id)[0];
+        if (!target) return;
         const index = state.categories.findIndex(c => c.id === id);
         const removed = state.categories.splice(index, 1)[0];
-        const txSet = {};
-        const fxSet = {};
-        txIds.forEach(key => { txSet[key] = true; });
-        fxIds.forEach(key => { fxSet[key] = true; });
-        state.transactions.forEach(t => { if (txSet[t.id]) t.category = fallbackId; });
-        state.fixedExpenses.forEach(f => { if (fxSet[f.id]) f.category = fallbackId; });
+        const movedTx = {};
+        const movedFx = {};
+        const purgedTx = [];
+        const purgedFx = [];
+        if (mode === 'purge') {
+          state.transactions.forEach((t, i) => { if (t.category === id) purgedTx.push({ index: i, item: t }); });
+          state.fixedExpenses.forEach((f, i) => { if (f.category === id) purgedFx.push({ index: i, item: f }); });
+          state.transactions = state.transactions.filter(t => t.category !== id);
+          state.fixedExpenses = state.fixedExpenses.filter(f => f.category !== id);
+        } else {
+          state.transactions.forEach(t => { if (t.category === id) { movedTx[t.id] = true; t.category = target; } });
+          state.fixedExpenses.forEach(f => { if (f.category === id) { movedFx[f.id] = true; f.category = target; } });
+        }
         const hadBudget = Object.prototype.hasOwnProperty.call(state.budgets, id);
         const budgetValue = state.budgets[id];
         delete state.budgets[id];
         categoriesChanged();
-        showToast('Categoría «' + removed.name + '» eliminada', 'Deshacer', () => {
+        const movedCount = Object.keys(movedTx).length + Object.keys(movedFx).length;
+        const message = mode === 'purge'
+          ? 'Categoría «' + removed.name + '» eliminada con sus movimientos'
+          : 'Categoría «' + removed.name + '» eliminada' + (movedCount > 0 ? ' · movimientos en «' + CATS[target].name + '»' : '');
+        showToast(message, 'Deshacer', () => {
           if (CATS[removed.id]) return;
           state.categories.splice(Math.min(index, state.categories.length), 0, removed);
-          state.transactions.forEach(t => { if (txSet[t.id] && t.category === fallbackId) t.category = removed.id; });
-          state.fixedExpenses.forEach(f => { if (fxSet[f.id] && f.category === fallbackId) f.category = removed.id; });
+          purgedTx.forEach(entry => { state.transactions.splice(Math.min(entry.index, state.transactions.length), 0, entry.item); });
+          purgedFx.forEach(entry => { state.fixedExpenses.splice(Math.min(entry.index, state.fixedExpenses.length), 0, entry.item); });
+          state.transactions.forEach(t => { if (movedTx[t.id] && t.category === target) t.category = removed.id; });
+          state.fixedExpenses.forEach(f => { if (movedFx[f.id] && f.category === target) f.category = removed.id; });
           if (hadBudget) state.budgets[removed.id] = budgetValue;
           categoriesChanged();
           showToast('Categoría «' + removed.name + '» recuperada');
@@ -6768,7 +6966,7 @@
           editing.color = color;
         } else {
           saved = { id: 'c_' + newId(), name: name, emoji: emoji, color: color, type: catDraftType };
-          const fallbackIndex = state.categories.findIndex(c => c.id === FALLBACK_CAT[catDraftType]);
+          const fallbackIndex = state.categories.findIndex(c => c.id === RESERVE_CAT_ID[catDraftType]);
           if (fallbackIndex >= 0) state.categories.splice(fallbackIndex, 0, saved);
           else state.categories.push(saved);
         }
@@ -6843,6 +7041,102 @@
         saveState();
         applyLogo();
         showToast('Logo JK restaurado');
+      });
+
+      /* ============================================================
+         Selector de emojis por grupos
+      ============================================================ */
+      const catEmojiTabs = $('#catEmojiTabs');
+      let catEmojiGroup = 'sugeridos';
+
+      function emojiListFor(groupId) {
+        const suggested = CAT_EMOJIS[catDraftType] || CAT_EMOJIS.expense;
+        if (groupId === 'sugeridos') return suggested;
+        const group = EMOJI_GROUPS.find(item => item.id === groupId);
+        return group ? group.emojis : suggested;
+      }
+      /* Abre el grupo donde está el emoji actual de la categoría */
+      function emojiGroupFor(emoji) {
+        const value = firstGrapheme(emoji);
+        const suggested = CAT_EMOJIS[catDraftType] || CAT_EMOJIS.expense;
+        if (!value || suggested.indexOf(value) >= 0) return 'sugeridos';
+        const group = EMOJI_GROUPS.find(item => item.emojis.indexOf(value) >= 0);
+        return group ? group.id : 'sugeridos';
+      }
+      function renderCatEmojiTabs() {
+        const tabs = [{ id: 'sugeridos', label: 'Sugeridos', icon: '✨' }].concat(EMOJI_GROUPS);
+        catEmojiTabs.innerHTML = tabs.map(tab => {
+          const active = tab.id === catEmojiGroup;
+          return '<button type="button" class="emoji-tab' + (active ? ' is-active' : '') + '" data-emoji-group="' + tab.id + '" aria-pressed="' + (active ? 'true' : 'false') + '">' +
+            '<span class="emo" aria-hidden="true">' + escapeHTML(tab.icon) + '</span>' + escapeHTML(tab.label) + '</button>';
+        }).join('');
+      }
+      function revealActiveEmojiTab() {
+        const activeTab = catEmojiTabs.querySelector('.emoji-tab.is-active');
+        if (!activeTab) return;
+        const offset = activeTab.getBoundingClientRect().left - catEmojiTabs.getBoundingClientRect().left;
+        catEmojiTabs.scrollLeft += offset - 8;
+      }
+      catEmojiTabs.addEventListener('click', event => {
+        const tab = event.target instanceof Element ? event.target.closest('[data-emoji-group]') : null;
+        if (!tab) return;
+        const keepScroll = catEmojiTabs.scrollLeft;
+        catEmojiGroup = tab.dataset.emojiGroup;
+        renderCatEmojiGrid();
+        catEmojiTabs.scrollLeft = keepScroll;
+        refreshCatPreview();
+      });
+
+      /* ============================================================
+         Diálogo de confirmación propio (no depende del navegador)
+      ============================================================ */
+      const confirmModal = $('#confirmModal');
+      const confirmTitle = $('#confirmTitle');
+      const confirmText = $('#confirmText');
+      const confirmExtra = $('#confirmExtra');
+      const confirmOk = $('#confirmOk');
+      const confirmCancel = $('#confirmCancel');
+      const confirmIcon = $('#confirmIcon');
+      let confirmAction = null;
+      let lastConfirmFocus = null;
+
+      function askConfirm(options) {
+        const danger = options.tone !== 'primary';
+        lastConfirmFocus = document.activeElement;
+        confirmAction = typeof options.onConfirm === 'function' ? options.onConfirm : null;
+        confirmTitle.textContent = options.title || 'Confirmar';
+        confirmText.textContent = options.message || '';
+        confirmExtra.innerHTML = options.extraHTML || '';
+        confirmExtra.hidden = !options.extraHTML;
+        confirmExtra.onchange = typeof options.onChange === 'function' ? event => options.onChange(confirmExtra, event) : null;
+        confirmOk.textContent = options.okLabel || 'Confirmar';
+        confirmOk.className = 'btn btn-sm ' + (danger ? 'btn-danger' : 'btn-primary');
+        confirmIcon.className = 'card-ico ' + (danger ? 'ico-rose' : 'ico-blue');
+        const iconUse = $('#confirmIconUse');
+        if (iconUse) iconUse.setAttribute('href', '#i-' + (options.icon || (danger ? 'trash' : 'info')));
+        confirmModal.hidden = false;
+        syncBodyLock();
+        setTimeout(() => { (danger ? confirmCancel : confirmOk).focus(); }, 60);
+      }
+      function closeConfirm() {
+        if (confirmModal.hidden) return;
+        confirmModal.hidden = true;
+        confirmAction = null;
+        confirmExtra.onchange = null;
+        confirmExtra.innerHTML = '';
+        syncBodyLock();
+        if (lastConfirmFocus && typeof lastConfirmFocus.focus === 'function') lastConfirmFocus.focus();
+      }
+      $$('[data-close-confirm]').forEach(el => el.addEventListener('click', closeConfirm));
+      confirmOk.addEventListener('click', () => {
+        const action = confirmAction;
+        confirmAction = null;
+        confirmModal.hidden = true;
+        syncBodyLock();
+        /* La acción lee primero las opciones elegidas y después se limpia el contenido */
+        if (action) action(confirmExtra);
+        confirmExtra.onchange = null;
+        confirmExtra.innerHTML = '';
       });
 
       /* ============================================================
@@ -6926,7 +7220,19 @@
         };
       }
       function loadDemo() {
-        if ((state.transactions.length > 0 || state.fixedExpenses.length > 0) && !window.confirm('Esto reemplazará tus movimientos y gastos fijos actuales por datos de ejemplo. ¿Quieres continuar?')) return;
+        if (state.transactions.length > 0 || state.fixedExpenses.length > 0) {
+          askConfirm({
+            title: 'Cargar datos de ejemplo',
+            message: 'Esto reemplazará tus movimientos y gastos fijos actuales por datos de ejemplo. ¿Quieres continuar?',
+            okLabel: 'Reemplazar datos',
+            icon: 'trend',
+            onConfirm: applyDemoData
+          });
+          return;
+        }
+        applyDemoData();
+      }
+      function applyDemoData() {
         const demo = seedDemo();
         ensureDefaultCategories();
         filterOptionsForType(ui.type);
@@ -7011,31 +7317,47 @@
             const parsed = JSON.parse(String(reader.result || '{}'));
             const raw = parsed && parsed.data ? parsed.data : parsed;
             if (!raw || (!Array.isArray(raw.transactions) && !Array.isArray(raw.fixedExpenses))) throw new Error('formato');
-            if ((state.transactions.length > 0 || state.fixedExpenses.length > 0) && !window.confirm('Importar este respaldo reemplazará tus datos actuales. ¿Quieres continuar?')) return;
-            state = normalizeState(raw);
-            rebuildCatIndex();
-            lastDeleted = null;
-            lastDeletedFixed = null;
-            ui.cat = 'all';
-            filterOptionsForType(ui.type);
-            selectedMonth = currentMonthKey();
-            const photoPuts = [];
-            if (parsed && parsed.photos && typeof parsed.photos === 'object') {
-              Object.keys(parsed.photos).forEach(photoId => {
-                if (/^[A-Za-z0-9_-]{1,60}$/.test(photoId) && isSafeImageData(parsed.photos[photoId], 8000000)) {
-                  photoPuts.push(photoStore.put(photoId, parsed.photos[photoId]));
+            const applyImport = () => {
+              try {
+                state = normalizeState(raw);
+                rebuildCatIndex();
+                lastDeleted = null;
+                lastDeletedFixed = null;
+                ui.cat = 'all';
+                filterOptionsForType(ui.type);
+                selectedMonth = currentMonthKey();
+                const photoPuts = [];
+                if (parsed && parsed.photos && typeof parsed.photos === 'object') {
+                  Object.keys(parsed.photos).forEach(photoId => {
+                    if (/^[A-Za-z0-9_-]{1,60}$/.test(photoId) && isSafeImageData(parsed.photos[photoId], 8000000)) {
+                      photoPuts.push(photoStore.put(photoId, parsed.photos[photoId]));
+                    }
+                  });
                 }
+                Promise.all(photoPuts).then(cleanupOrphanPhotos).catch(() => undefined);
+                const added = syncFixedExpenses();
+                saveState();
+                applyTheme();
+                applyLogo();
+                renderAll();
+                fillSettings();
+                setView('resumen');
+                showToast('Respaldo restaurado · ' + state.transactions.length + ' movimientos' + (added > 0 ? ' (' + added + ' fijos al día)' : ''));
+              } catch (error) {
+                showToast('No se pudo restaurar ese respaldo');
+              }
+            };
+            if (state.transactions.length > 0 || state.fixedExpenses.length > 0) {
+              askConfirm({
+                title: 'Restaurar copia',
+                message: 'Importar este respaldo reemplazará tus datos actuales. ¿Quieres continuar?',
+                okLabel: 'Reemplazar datos',
+                icon: 'upload',
+                onConfirm: applyImport
               });
+            } else {
+              applyImport();
             }
-            Promise.all(photoPuts).then(cleanupOrphanPhotos).catch(() => undefined);
-            const added = syncFixedExpenses();
-            saveState();
-            applyTheme();
-            applyLogo();
-            renderAll();
-            fillSettings();
-            setView('resumen');
-            showToast('Respaldo restaurado · ' + state.transactions.length + ' movimientos' + (added > 0 ? ' (' + added + ' fijos al día)' : ''));
           } catch (error) {
             showToast('No pude leer ese archivo. ¿Es un respaldo de esta app?');
           }
@@ -7044,7 +7366,14 @@
         reader.readAsText(file);
       }
       function resetAll() {
-        if (!window.confirm('Se borrarán todos tus movimientos, fotos, gastos fijos, categorías personalizadas, presupuestos y ajustes de este navegador. ¿Seguro?')) return;
+        askConfirm({
+          title: 'Borrar todo',
+          message: 'Se borrarán todos tus movimientos, fotos, gastos fijos, categorías personalizadas, presupuestos y ajustes de este navegador. Esta acción no se puede deshacer.',
+          okLabel: 'Sí, borrar todo',
+          onConfirm: applyReset
+        });
+      }
+      function applyReset() {
         state = freshState();
         rebuildCatIndex();
         lastDeleted = null;
@@ -7149,6 +7478,13 @@
 
         const newCatButton = target.closest('[data-new-cat]');
         if (newCatButton) { openCatModal(null, newCatButton.dataset.newCat, newCatButton.dataset.catOrigin || ''); return; }
+
+        const editPickedButton = target.closest('[data-edit-picked-cat]');
+        if (editPickedButton) {
+          const pickerOrigin = editPickedButton.dataset.editPickedCat;
+          openCatModal(pickerOrigin === 'fx' ? fxPickedCategory : pickedCategory, null, pickerOrigin);
+          return;
+        }
 
         const catEditButton = target.closest('[data-cat-edit]');
         if (catEditButton) { openCatModal(catEditButton.dataset.catEdit); return; }
@@ -7323,5 +7659,20 @@
       }
     })();
   </script>
+
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js')
+        .then((registration) => {
+          console.log('PWA preparada:', registration.scope);
+        })
+        .catch((error) => {
+          console.error('Error al registrar PWA:', error);
+        });
+    });
+  }
+</script>
+
 </body>
 </html>
